@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data: photos, labels from the field, splits, and synthetic test images stay local.
+data/raw/
+data/interim/
+data/processed/
+data/synthetic/
+data/splits/
+!data/README.md
+!data/labels.template.csv
+
+# Model artifacts (share them via Releases or a drive link, not in git)
+runs/
+*.keras
+*.h5
+*.tflite
+*.onnx
+*.pt
+*.pth
+
+# Office lock files
+.~lock.*
+~$*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env

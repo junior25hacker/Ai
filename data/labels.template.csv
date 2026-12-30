@@ -1,0 +1,7 @@
+filename,label,sample_id,grader,notes
+images/S01_bean001.png,well_fermented,S01,grader_A,
+images/S01_bean002.png,under_fermented,S01,grader_A,
+images/S01_bean003.png,slaty,S01,grader_B,unclear edge
+images/S01_bean004.png,mouldy,S01,grader_B,
+images/S01_bean005.png,insect_damaged,S01,grader_A,one hole
+images/S01_bean006.png,broken,S01,grader_A,
