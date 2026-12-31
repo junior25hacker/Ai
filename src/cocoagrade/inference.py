@@ -40,7 +40,18 @@ class TFLiteClassifier:
         self.model_path = str(model_path)
         self.class_names = list(class_names)
         self._interpreter = tf.lite.Interpreter(model_path=self.model_path)
-        self._interpreter.allocate_tensors()
+        try:
+            self._interpreter.allocate_tensors()
+        except RuntimeError:
+            # Some CPUs cannot prepare the default XNNPACK delegate.
+            # Fall back to the built-in op resolver without default delegates.
+            from tensorflow.lite.python.interpreter import Interpreter as LiteInterpreter, OpResolverType
+
+            self._interpreter = LiteInterpreter(
+                model_path=self.model_path,
+                experimental_op_resolver_type=OpResolverType.BUILTIN_WITHOUT_DEFAULT_DELEGATES,
+            )
+            self._interpreter.allocate_tensors()
         self._input = self._interpreter.get_input_details()[0]
         self._output = self._interpreter.get_output_details()[0]
         shape = self._input["shape"]

@@ -21,7 +21,7 @@ What is ready:
 - Offline inference: photo -> boxes -> counts -> grade -> advice
 - Grading rules and advice engine (starter limits, see `src/cocoagrade/config.py`)
 - Synthetic data generator and end-to-end smoke test
-- Docs: labelling guide, data collection, architecture, roadmap, model card
+- Docs: labelling guide, data collection, architecture, roadmap, model card, web resources (see `docs/resources.md`)
 
 What is next:
 - Collect and label real photos (see `docs/labelling_guide.md`)
@@ -96,6 +96,7 @@ tests/            pytest tests (end-to-end test skips without TensorFlow)
 docs/             labelling guide, data collection, architecture, roadmap, plan
 notebooks/        Colab training notebook
 app/              mobile app contract and starter notes
+app_flutter/     Flutter app to test the model on a phone
 data/             data folders (not tracked; see data/README.md)
 ```
 
